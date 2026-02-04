@@ -53,9 +53,9 @@ This example demonstrates the capabilities of the CLB, a Core Independent Periph
 The electric schematic is shown in the figure below. The LEDs have the property that they conduct current only in one direction and they act as open circuit when connected in the opposite direction. By connecting two LEDs in parallel and in oposite directions, only two pins are needed to control them one by one.
 <br><img src="images/led-schematic.png" width="600">
 
-The Charlieplexing implementation assumes that only one LED is driven at a given time. To obtain that using the schematic above, two of the drive pins are used to control an LED (one connected to VDD and the other to GND) and the third one is used in tri-state, meaning that the output buffer of the pin is disabled and it has a High-Z impedence. Without using the tri-state buffer, two LEDs would be driven in any situation when tring to turn ON only one.
+The Charlieplexing implementation assumes that only one LED is driven at a given time. To obtain that using the schematic above, two of the drive pins are used to control an LED (one pin is set as logic HIGH and the other as logic LOW) and the third one is used in tri-state, meaning that the output buffer of the pin is disabled and it has a High-Z impedence. Without using the tri-state buffer, two LEDs would be driven in any situation when tring to turn ON only one.
 
-The following tables shows how the drive pins and the tri-state buffers of the pins should be configured to control each LED. The tri-state buffer is enabled for the DRIVE output that is not used for controlling the LED.
+The following tables shows how the drive pins and the tri-state buffers of the pins must be configured to control each LED. The tri-state buffer is enabled for the DRIVE output that is not used for controlling the LED.
 
 |          |  **DRIVE1**  |  **DRIVE2**  |  **DRIVE3**  | 
 |:--------:|:------------:|:------------:|:------------:|
@@ -77,14 +77,14 @@ The following tables shows how the drive pins and the tri-state buffers of the p
 
 ### CLB Implementation
 
-Even if only one LED can be driven at a certain moment, it is possible to create the impression that many LEDs are driven at the same time by turning them ON one by one at a sufficiently high frequency. This implementation is done in hardware using the CLB peripheral and is shown in the figure below.
+Even if only one LED can be driven at a certain moment, it is possible to create the impression that many LEDs are driven at the same time by turning them ON one by one at a sufficiently high frequency. This implementation is done in hardware using the CLB peripheral and it is shown in the figure below.
 <br><img src="images/mcc_clb_circuit.png" width="800">
 
 The internal hardware counter is used to switch between the six LEDs. The frequency at which the LED number is updated is configured using the TMR0 peripheral. For this implementation, the update frequency for all of the six LEDs is 60 Hz, resulting in a 6*60=360 Hz for the timer output frequency.
 
 The `TRISC0-2` outputs are used to enable or disable the tri-state buffer of the driving pins (logic '0' - output is disabled, logic '1' - output is enabled) using the NOR gates based on the table above. Note that the tri-state control using the CLB peripheral is available only on the PORTC pins on this device.
 
-There are six software inputs used to configure the state of each LED (logic '0' - OFF, logic '1' - ON). For each of the six cases, only one of the drive outputs is logic '1'. When the state for a certain LED is selected by the hardware counter by making the corresponding output high, the AND gate between the counter state and the software input of that LED verifies if the corresponding drive output should be made logic '1' (the LED is ON) or it remains logic '0' (the LED is OFF). After all the six LEDs are verified, the counter is reset and the process is resumed. `CLBSWIN0-5` are used for configuring the LEDs to allow the usage of the `CLB1_SWIN_Write8()` function to write the LEDs mask in software.
+There are six software inputs used to configure the state of each LED (logic '0' - OFF, logic '1' - ON). For each of the six cases, only one of the drive outputs is logic '1'. When the state for a certain LED is selected by the hardware counter by making the corresponding output high, the AND gate between the counter state and the software input of that LED verifies if the corresponding drive output have to be made logic '1' (the LED is ON) or it remains logic '0' (the LED is OFF). After all six LEDs are verified, the counter is reset and the process is resumed. `CLBSWIN0-5` are used for configuring the LEDs to allow the usage of the `CLB1_SWIN_Write8()` function to write the LEDs mask in software.
 
 The following masks are defined in the main program to control the LEDs. The user can simply use these masks and the `WRITE_LEDS(leds)` macro define to modify the LEDs state.
 ```
