@@ -19,7 +19,7 @@ The CLB peripheral is a collection of logic elements that can be programmed to p
 
 More details and code examples on the PIC16F13276 can be found at the following links:
 
-- [PIC16F13276 Product Page](https://www.microchip.com/en-us/product/PIC16F13276)
+- [PIC16F13276 Product Page](https://www.microchip.com/en-us/product/PIC16F13276?utm_source=GitHub&utm_medium=TextLink&utm_campaign=MCU8_PIC16F13276&utm_content=pic16f13276-led-multiplexer-mplab-mcc-github&utm_bu=MCU08)
 - [PIC16F13276 Code Examples on Discover](https://mplab-discover.microchip.com/v2?dsl=PIC16F13276)
 - [PIC16F13276 Code Examples on GitHub](https://github.com/microchip-pic-avr-examples/?q=PIC16F13276)
 
@@ -32,7 +32,7 @@ More details and code examples on the PIC16F13276 can be found at the following 
 
 ## Hardware Used
 
-- The [PIC16F13276 Curiosity Nano Development board](https://www.microchip.com/en-us/development-tool/EV18Z11A) is used as a test platform
+- The [PIC16F13276 Curiosity Nano Development board](https://www.microchip.com/en-us/development-tool/EV18Z11A?utm_source=GitHub&utm_medium=TextLink&utm_campaign=MCU8_PIC16F13276&utm_content=pic16f13276-led-multiplexer-mplab-mcc-github&utm_bu=MCU08) is used as a test platform
     <br><img src="images/pic16f13276-cnano.png" width="800">
 
 - 6 x LEDs of the same color
