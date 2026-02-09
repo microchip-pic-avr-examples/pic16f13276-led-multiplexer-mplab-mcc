@@ -62,10 +62,10 @@ const uint8_t ledPattern3[7] = {LED0 | LED1 | LED2 | LED3 | LED4 | LED5, LED0 | 
 const uint8_t ledPattern4[7] = {LEDS_OFF, LED0 | LED1, LED2 | LED3, LED4 | LED5, LED0 | LED2 | LED4, LED1 | LED3 | LED5, LEDS_OFF};
 
 led_pattern_t ledPatterns[LED_PATTERNS_NO] = {
-    {ledPattern1, 12},
+    {ledPattern1, 13},
     {ledPattern2, 7},
     {ledPattern3, 7},
-    {ledPattern4, 6},
+    {ledPattern4, 7},
 };
 
 int main(void)
