@@ -158,7 +158,7 @@ The following peripheral and clock configurations are set up using MPLAB Code Co
 
 ## Demo
 
-The demo below shows how the patters created in the main program control the six LEDs.
+The demo below shows how the patters created in the main program control the six LEDs. 
 
 **Note:** The demo is at 2x speed.
 <br><img src="images/demo.gif" width="600"> 
